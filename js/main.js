@@ -450,52 +450,449 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   })();
 
-
   // ========================================================
-  // 10. CLINICAL DEPARTMENTS DETAIL MODAL (OUR SERVICES PAGE)
+  // 10. KRISTUS INSTAGRAM SOCIAL FEED CAROUSEL & POPUP MODAL
   // ========================================================
-  (function initDeptServiceModal() {
-    const modal = document.getElementById('deptServiceModal');
-    if (!modal) return;
+  (function initInstagramFeed() {
+    const BEHOLD_FEED_URL = 'https://feeds.behold.so/rBr1KvC2Iyfv4CDSdoe9';
+    const DEFAULT_IG_URL = 'https://www.instagram.com/uchehope6/';
+    const DEFAULT_AVATAR = 'images/6aa26ed48fcc80bef87e7816_Icona1.png';
 
-    const deptServices = [{"title":"ACCIDENTS AND EMERGENCY","image":"images/dept-service-7.jpg","full":"A major issue in accident and emergency medicine remains the optimal management of victims of trauma. When trauma care is fragmented and disorganized it has an unacceptably bad outcome. When prehospital care of the accident victim is suboptimal and patients are taken to hospitals without regard to surgical availability, it results in increased morbidity and mortality. At KRISTUS CLINIC CENTRE LIMITED, we have effective triage guidelines ensuring that the right patients receive the right treatment at the right time, thereby facilitating good outcomes and saving lives. Care is provided 24 hours a day by a multidisciplinary team in anesthesia, accident and emergency medicine, general and orthopaedic surgery, and intensive care.","query":"emergency"},{"title":"CARDIOLOGY","image":"images/dept-service-8.jpg","full":"Cardiovascular Diseases (CVDs) are a leading cause of health complications globally. People with cardiovascular disease or those at high cardiovascular risk—due to hypertension, diabetes, hyperlipidaemia, or established heart conditions—need early detection and expert medical management. Our cardiology specialists at KRISTUS CLINIC CENTRE LIMITED provide thorough cardiac risk assessments, ECG screening, diagnostic evaluation, counselling, and tailored medication management to protect long-term heart health.","query":"cardiology"},{"title":"GENERAL SURGERY","image":"images/dept-service-9.jpg","full":"Surgical operations must satisfy three essential conditions: procedures must be performed without pain, haemorrhage must be prevented or controlled, and the surgical wound must heal cleanly. Through strict aseptic protocols, experienced surgeons, and safe, effective anaesthesia at KRISTUS CLINIC CENTRE LIMITED, we deliver reliable general and elective surgical interventions focused on rapid recovery and optimal patient outcomes.","query":"surgical"},{"title":"GASTROENTEROLOGY","image":"images/dept-service-10.jpg","full":"Gastroenterology focuses on the digestive system and its disorders along the entire gastrointestinal tract—from the esophagus, stomach, and small intestine to the colon, rectum, liver, gallbladder, biliary tract, and pancreas. Specialists at KRISTUS CLINIC CENTRE LIMITED combine comprehensive internal medicine expertise with diagnostic endoscopy and consultative care to diagnose and treat motility, digestive, and hepatobiliary conditions.","query":"medical-services"},{"title":"NEUROLOGY","image":"images/dept-service-11.jpg","full":"Support and protection of the brain and nervous system are central to patient well-being. Every nervous system process governs sensation, movement, memory, and communication. At KRISTUS CLINIC CENTRE LIMITED, we provide evaluation and compassionate management for both adult and pediatric neurological conditions, including headaches, seizures, stroke follow-up, neuromuscular disorders, sleep disturbances, and developmental conditions.","query":"specialist"},{"title":"OBSTETRICS AND GYNAECOLOGY","image":"images/dept-service-12.jpeg","full":"KRISTUS CLINIC CENTRE LIMITED offers comprehensive medical, obstetric, and diagnostic services supporting every woman and newborn from pre-reproductive years through pregnancy, childbirth, and menopause. Our specialists provide antenatal and postnatal guidance, safe normal and high-risk pregnancy delivery, pelvic medicine, and gynaecological surgery with compassionate, individualized care.","query":"antenatal"},{"title":"ORTHOPAEDICS","image":"images/dept-service-13.jpg","full":"Our orthopaedic team at KRISTUS CLINIC CENTRE LIMITED provides comprehensive musculoskeletal care for children and adults, covering fractures, joint injuries, arthritis, and spine disorders. By integrating inpatient surgical management with structured outpatient care and rehabilitation, we help patients restore mobility safely.","query":"orthopedics"},{"title":"PAEDIATRICS","image":"images/dept-service-14.jpg","full":"Every infant, child, and adolescent deserves attentive, high-quality healthcare. Our paediatric unit at KRISTUS CLINIC CENTRE LIMITED provides routine child wellness checks, childhood immunizations, growth monitoring, acute illness management, and dedicated adolescent medical care in a warm, child-friendly setting.","query":"pediatrics"},{"title":"PHARMACY","image":"images/dept-service-15.jpg","full":"Clinical pharmacy requires deep knowledge of therapeutics, disease processes, and medication safety. At KRISTUS CLINIC CENTRE LIMITED, our licensed pharmacists dispense quality-assured medications alongside clear patient counselling, drug interaction monitoring, and therapeutic coordination with your attending doctors.","query":"medical-services"},{"title":"RADIOLOGY","image":"images/dept-service-16.jpg","full":"KRISTUS CLINIC CENTRE LIMITED provides diagnostic imaging and radiology services utilizing low-dose digital protocols with fast turnaround times. Our radiologists and imaging technologists prioritize patient comfort and diagnostic accuracy so your physician receives clear reports promptly to guide treatment.","query":"laboratory"},{"title":"ULTRASONOGRAPHY","image":"images/dept-service-17.jpg","full":"Ultrasonography is one of the safest, non-invasive diagnostic imaging methods available in modern medicine. At KRISTUS CLINIC CENTRE LIMITED, our ultrasound services cover obstetric pregnancy scans (including Doppler), gynaecological pelvic evaluations, abdominal imaging, paediatric scans, cardiac echo, and soft-tissue diagnostics.","query":"ultrasound"},{"title":"WELLNESS CLINIC","image":"images/dept-service-18.jpg","full":"Preventive wellness screening at KRISTUS CLINIC CENTRE LIMITED helps detect hidden risks early through comprehensive health checks including height/weight assessment, blood pressure monitoring, cholesterol profiling, blood sugar testing, throat exams, ECG, and chest imaging. Call 09164205483 for wellness package details.","query":"virtual-care"},{"title":"INTENSIVE CARE UNIT (ICU)","image":"images/dept-service-27.jpg","full":"Our Intensive Care Unit (ICU) at KRISTUS CLINIC CENTRE LIMITED is a dedicated high-acuity department providing continuous 24/7 critical care monitoring, life-support stabilization, and specialized medical intervention for patients recovering from severe illness, trauma, or complex surgical procedures.","query":"emergency"},{"title":"DENTISTRY","image":"images/dept-service-28.jpg","full":"Dentistry focuses on preventive and restorative care for the teeth, gums, and mouth. At KRISTUS CLINIC CENTRE LIMITED, our dental professionals provide oral health examinations, preventive cleanings, restorative fillings, dental hygiene education, and management of oral conditions using modern clinical equipment.","query":"medical-services"}];
-    const imgEl = document.getElementById('deptModalImage');
-    const titleEl = document.getElementById('deptModalTitle');
-    const descEl = document.getElementById('deptModalDesc');
-    const bookEl = document.getElementById('deptModalBookBtn');
-    const closeBtn = document.getElementById('deptModalCloseBtn');
+    const widget = document.getElementById('kristusIgWidget');
+    const track = document.getElementById('igCarouselTrack');
+    const prevBtn = document.getElementById('igPrevBtn');
+    const nextBtn = document.getElementById('igNextBtn');
+    const dotsWrap = document.getElementById('igPaginationDots');
+    const popupModal = document.getElementById('igFeedPopupModal');
+    const popupScroll = document.getElementById('igPopupScroll');
+    const popupCloseBtn = document.getElementById('igPopupCloseBtn');
+    const shareModal = document.getElementById('igShareModal');
+    const shareCloseBtn = document.getElementById('igShareCloseBtn');
+    const shareLinks = document.getElementById('igShareLinks');
+    const copyInput = document.getElementById('igCopyInput');
+    const copyBtn = document.getElementById('igCopyBtn');
 
-    function openDept(idx) {
-      const item = deptServices[idx];
-      if (!item) return;
-      if (imgEl) imgEl.style.backgroundImage = "url('" + item.image + "')";
-      if (titleEl) titleEl.textContent = item.title;
-      if (descEl) descEl.textContent = item.full;
-      if (bookEl) bookEl.href = 'make-appointment.html?service=' + encodeURIComponent(item.query);
-      modal.classList.add('active');
+    const liveAvatar = document.getElementById('igLiveAvatar');
+    const liveAvatarLink = document.getElementById('igLiveAvatarLink');
+    const liveHandle = document.getElementById('igLiveHandle');
+    const liveBadgeText = document.getElementById('igLiveBadgeText');
+    const liveSub = document.getElementById('igLiveSub');
+    const liveFollowBtn = document.getElementById('igLiveFollowBtn');
+
+    if (!widget || !track) return;
+
+    let igProfileUrl = DEFAULT_IG_URL;
+    let postsData = [{"handle":"kristuscliniccentre","avatar":DEFAULT_AVATAR,"verified":true,"date":"2 days ago","image":"images/kristus-about-building-banner.jpg","alt":"KRISTUS CLINIC CENTRE LIMITED building in Port Harcourt","badge":"carousel","captionShort":"Open 24 hours a day at #101 Elioparanwo Road, Off Ada-George Road, Port Harcourt. World-class multi-specialty care built around your family...","captionFull":["Welcome to KRISTUS CLINIC CENTRE LIMITED — proudly serving Port Harcourt and Rivers State 24 hours a day, Monday through Sunday.","From antenatal & safe delivery to diagnostics, surgery, and rapid medical support, our clinical teams are ready whenever you need us. Call 09164205483 or visit #101 Elioparanwo Road, Off Ada-George Road.","#KristusClinic #PortHarcourtHealthcare #RiversState #24HoursCare #MedicalExcellence"],"likes":124,"comments":12,"permalink":DEFAULT_IG_URL},{"handle":"kristuscliniccentre","avatar":DEFAULT_AVATAR,"verified":true,"date":"5 days ago","image":"images/kristus-clinic-reception-hero.jpg","alt":"KRISTUS CLINIC CENTRE LIMITED reception and waiting lounge","badge":"none","captionShort":"A calm, welcoming reception awaits you from the moment you step through our doors. Fast check-in, attentive nurses, and zero unnecessary delays...","captionFull":["Your healthcare journey should begin with warmth and peace of mind.","At our reception lounge in Port Harcourt, our front-desk coordinators ensure seamless triage, prompt specialist scheduling, and comfortable waiting areas for every patient.","#PatientCare #HospitalReception #KristusClinic #PortHarcourt"],"likes":89,"comments":7,"permalink":DEFAULT_IG_URL},{"handle":"kristuscliniccentre","avatar":DEFAULT_AVATAR,"verified":true,"date":"1 week ago","image":"images/kristus-about-ward.jpg","alt":"KRISTUS CLINIC CENTRE LIMITED maternity and inpatient ward","badge":"carousel","captionShort":"Dedicated maternity suites & inpatient recovery rooms designed for safety, hygiene, and peace of mind for mothers and newborns...","captionFull":["Every mother and newborn deserves attentive, safe, and dignified care.","Our maternity and inpatient wards combine spotless hygiene protocols, dedicated obstetric monitoring, and 24/7 bedside nursing support.","#MaternityCare #AntenatalNigeria #SafeDelivery #KristusClinic"],"likes":142,"comments":15,"permalink":DEFAULT_IG_URL},{"handle":"kristuscliniccentre","avatar":DEFAULT_AVATAR,"verified":true,"date":"2 weeks ago","image":"images/kristus-about-entrance.jpg","alt":"KRISTUS CLINIC CENTRE LIMITED reception entrance","badge":"none","captionShort":"Walk in anytime for urgent care, laboratory tests, ultrasound scans, or specialist consultations. Speak directly with a doctor on 09164205483...","captionFull":["Quality medical attention shouldn’t wait for office hours.","Our clinical doors are open 24/7 for laboratory diagnostics, ultrasound scans, surgical care, and doctor consultations. Reach our support desk anytime at 09164205483 or kristusclinic6@gmail.com.","#Open24Hours #PortHarcourtClinic #KristusClinic #HealthcareNigeria"],"likes":96,"comments":5,"permalink":DEFAULT_IG_URL},{"handle":"kristuscliniccentre","avatar":DEFAULT_AVATAR,"verified":true,"date":"November 18","image":"images/self-love-checkup-black-doctor-patient.jpg","alt":"Preventive wellness consultation with doctor at KRISTUS CLINIC CENTRE LIMITED","badge":"reel","captionShort":"Preventive wellness screenings help detect silent blood pressure, blood sugar, and cardiac risks early—before symptoms appear...","captionFull":["Taking charge of your health starts with routine check-ups and honest conversations with your physician.","Book an annual health check-up or specialist screening with our medical team today and protect your long-term well-being.","#PreventiveHealth #WellnessCheckup #HealthScreening #KristusClinic"],"likes":118,"comments":9,"permalink":DEFAULT_IG_URL},{"handle":"kristuscliniccentre","avatar":DEFAULT_AVATAR,"verified":true,"date":"November 10","image":"images/global-healthcare-partner-black-team.jpg","alt":"Specialist physicians at KRISTUS CLINIC CENTRE LIMITED","badge":"none","captionShort":"Multidisciplinary doctors, surgeons, and nursing specialists working together to deliver international clinical standards in Rivers State...","captionFull":["Behind every successful recovery is a dedicated clinical team.","Our physicians, surgeons, and nursing staff collaborate closely across specialties to provide accurate diagnostics and compassionate treatment.","#MedicalTeam #ClinicalExcellence #PortHarcourtDoctors #KristusClinic"],"likes":105,"comments":8,"permalink":DEFAULT_IG_URL}];
+    let cards = Array.from(track.querySelectorAll('.ig-post-card'));
+    let currentIndex = 0;
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(url, fallback) {
+      if (!url || typeof url !== 'string') return fallback || '';
+      const trimmed = url.trim();
+      if (/^https?:\/\//i.test(trimmed) || /^images\//i.test(trimmed)) return trimmed;
+      return fallback || '';
+    }
+
+    function formatRelativeDate(isoStr) {
+      if (!isoStr) return 'Recently';
+      const date = new Date(isoStr);
+      if (Number.isNaN(date.getTime())) return 'Recently';
+      const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
+      if (diffSec < 60) return 'Just now';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return diffMin + 'm ago';
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return diffHr + 'h ago';
+      const diffDays = Math.floor(diffHr / 24);
+      if (diffDays === 1) return '1 day ago';
+      if (diffDays < 7) return diffDays + ' days ago';
+      if (diffDays < 14) return '1 week ago';
+      if (diffDays < 30) return Math.floor(diffDays / 7) + ' weeks ago';
+      return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+    }
+
+    function truncateCaption(text, maxLen) {
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return 'View this post on Instagram.';
+      if (clean.length <= maxLen) return clean;
+      const cut = clean.slice(0, maxLen).replace(/\s+\S*$/, '');
+      return (cut || clean.slice(0, maxLen)) + '...';
+    }
+
+    function isMobile() {
+      return window.innerWidth <= 767;
+    }
+
+    function getPerSlide() {
+      return isMobile() ? 1 : 2;
+    }
+
+    function getTotalSlides() {
+      return Math.max(1, Math.ceil(cards.length / getPerSlide()));
+    }
+
+    function renderDots() {
+      if (!dotsWrap) return;
+      const total = getTotalSlides();
+      dotsWrap.innerHTML = '';
+      if (total <= 1) return;
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'kristus-ig-dot' + (i === currentIndex ? ' active' : '');
+        dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsWrap.appendChild(dot);
+      }
+    }
+
+    function updateCarousel() {
+      const total = getTotalSlides();
+      if (currentIndex >= total) currentIndex = total - 1;
+      if (currentIndex < 0) currentIndex = 0;
+
+      const viewportWidth = track.parentElement.clientWidth;
+      const gap = 20;
+      const offset = currentIndex * (viewportWidth + gap);
+      track.style.transform = 'translateX(-' + offset + 'px)';
+
+      if (prevBtn) prevBtn.classList.toggle('is-disabled', currentIndex === 0);
+      if (nextBtn) nextBtn.classList.toggle('is-disabled', currentIndex >= total - 1);
+
+      if (dotsWrap) {
+        Array.from(dotsWrap.children).forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentIndex);
+        });
+      }
+    }
+
+    function goToSlide(idx) {
+      currentIndex = idx;
+      updateCarousel();
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Touch swipe support
+    let touchStartX = 0;
+    track.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -45) goToSlide(currentIndex + 1);
+      else if (diff > 45) goToSlide(currentIndex - 1);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      renderDots();
+      updateCarousel();
+    });
+
+    renderDots();
+    updateCarousel();
+
+    function formatHashtags(str) {
+      return escapeHtml(str)
+        .replace(/#(?![0-9]+\b)([A-Za-z0-9_]+)/g, '<a href="https://www.instagram.com/explore/tags/$1/" target="_blank" rel="noopener noreferrer" class="ig-hashtag">#$1</a>');
+    }
+
+    function renderBadgeSvg(badge) {
+      if (badge === 'carousel') {
+        return '<div class="ig-card-media-badge" title="Multiple photos"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M19 3H9a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><path d="M5 7H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1H6a2 2 0 0 1-2-2V7z" opacity="0.85"/></svg></div>';
+      }
+      if (badge === 'reel') {
+        return '<div class="ig-card-media-badge" title="Video"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg></div>';
+      }
+      return '';
+    }
+
+    function renderLiveCards(livePosts) {
+      const igGradIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="igGradLive" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FECD68"/><stop offset="35%" stop-color="#EF4E49"/><stop offset="68%" stop-color="#C82F9C"/><stop offset="100%" stop-color="#525DCF"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" stroke="url(#igGradLive)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="url(#igGradLive)" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="url(#igGradLive)"/></svg>';
+
+      track.innerHTML = livePosts.map((post, idx) => {
+        const postHref = escapeHtml(post.permalink || igProfileUrl);
+        const handleEsc = escapeHtml(post.handle);
+        const avatarEsc = escapeHtml(post.avatar);
+        const imgEsc = escapeHtml(post.image);
+        const altEsc = escapeHtml(post.alt);
+        const dateEsc = escapeHtml(post.date);
+        const metricsHtml = (typeof post.likes === 'number' || typeof post.comments === 'number')
+          ? '<div class="ig-card-metrics">' +
+              (typeof post.likes === 'number'
+                ? '<button type="button" class="ig-metric-btn" data-ig-open="' + idx + '" aria-label="Likes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>' + post.likes + '</span></button>'
+                : '') +
+              (typeof post.comments === 'number'
+                ? '<button type="button" class="ig-metric-btn" data-ig-open="' + idx + '" aria-label="Comments"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>' + post.comments + '</span></button>'
+                : '') +
+            '</div>'
+          : '<a href="' + postHref + '" target="_blank" rel="noopener noreferrer" class="ig-card-view-link">View on Instagram</a>';
+
+        return '<article class="ig-post-card" data-ig-index="' + idx + '">' +
+          '<div class="ig-card-header">' +
+            '<div class="ig-card-author">' +
+              '<a href="' + escapeHtml(igProfileUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Visit @' + handleEsc + ' on Instagram"><img src="' + avatarEsc + '" alt="' + handleEsc + '" class="ig-card-avatar" loading="lazy"/></a>' +
+              '<div class="ig-card-author-meta">' +
+                '<div class="ig-card-handle-row">' +
+                  '<a href="' + escapeHtml(igProfileUrl) + '" target="_blank" rel="noopener noreferrer" class="ig-card-handle">@' + handleEsc + '</a>' +
+                '</div>' +
+                '<div class="ig-card-date">' + dateEsc + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<a href="' + postHref + '" target="_blank" rel="noopener noreferrer" class="ig-card-source-icon" aria-label="View post on Instagram">' + igGradIcon + '</a>' +
+          '</div>' +
+          '<div class="ig-card-caption-wrap">' +
+            '<p class="ig-card-caption">' + escapeHtml(post.captionShort) + '</p>' +
+            '<button type="button" class="ig-read-more-btn" data-ig-open="' + idx + '">Read more</button>' +
+          '</div>' +
+          '<div class="ig-card-media" data-ig-open="' + idx + '">' +
+            '<img src="' + imgEsc + '" alt="' + altEsc + '" loading="lazy" class="ig-card-img"/>' +
+            renderBadgeSvg(post.badge) +
+          '</div>' +
+          '<div class="ig-card-footer">' +
+            metricsHtml +
+            '<button type="button" class="ig-share-btn" data-ig-share="' + idx + '">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>' +
+              '<span>Share</span>' +
+            '</button>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      postsData = livePosts;
+      cards = Array.from(track.querySelectorAll('.ig-post-card'));
+      currentIndex = 0;
+      renderDots();
+      updateCarousel();
+    }
+
+    function updateLiveHeader(data, liveCount) {
+      const username = data && data.username ? String(data.username).trim() : '';
+      const avatarUrl = data ? sanitizeUrl(data.profilePictureUrl, DEFAULT_AVATAR) : DEFAULT_AVATAR;
+      const profileHref = username
+        ? 'https://www.instagram.com/' + encodeURIComponent(username) + '/'
+        : DEFAULT_IG_URL;
+
+      igProfileUrl = profileHref;
+
+      if (liveAvatar && avatarUrl) {
+        liveAvatar.src = avatarUrl;
+        liveAvatar.alt = (username || 'uchehope6') + ' profile picture';
+      }
+      if (liveAvatarLink) liveAvatarLink.href = profileHref;
+      if (liveFollowBtn) liveFollowBtn.href = profileHref;
+      if (liveHandle) {
+        liveHandle.href = profileHref;
+        liveHandle.textContent = '@' + (username || 'uchehope6');
+      }
+      if (liveBadgeText) {
+        liveBadgeText.textContent = liveCount > 0 ? 'Live Feed' : 'Connected';
+      }
+      if (liveSub) {
+        const followers = (data && typeof data.followersCount === 'number')
+          ? data.followersCount + ' followers'
+          : '';
+        if (liveCount > 0) {
+          liveSub.textContent = (followers ? followers + ' · ' : '') + liveCount + ' live Instagram ' + (liveCount === 1 ? 'post' : 'posts');
+        } else if (username) {
+          liveSub.textContent = (followers ? followers + ' · ' : '') + 'No Instagram posts on @' + username + ' yet — showing clinic highlights';
+        } else {
+          liveSub.textContent = 'Showing clinic highlights · Visit Instagram for latest updates';
+        }
+      }
+    }
+
+    function mapBeholdPosts(data) {
+      if (!data || !Array.isArray(data.posts)) return [];
+      const handle = data.username ? String(data.username).trim() : 'uchehope6';
+      const avatar = sanitizeUrl(data.profilePictureUrl, DEFAULT_AVATAR);
+      const profileFallback = 'https://www.instagram.com/' + encodeURIComponent(handle) + '/';
+
+      return data.posts.map(p => {
+        const mediaUrl = sanitizeUrl(p.mediaUrl);
+        const sizes = p.sizes || {};
+        const sizedUrl = sanitizeUrl(
+          (sizes.large && sizes.large.mediaUrl) ||
+          (sizes.medium && sizes.medium.mediaUrl) ||
+          (sizes.full && sizes.full.mediaUrl) ||
+          (sizes.small && sizes.small.mediaUrl)
+        );
+        const thumbUrl = sanitizeUrl(p.thumbnailUrl);
+        const image = sizedUrl || thumbUrl || (p.mediaType !== 'VIDEO' ? mediaUrl : '') || DEFAULT_AVATAR;
+        const captionRaw = (p.caption || p.prunedCaption || '').trim();
+        const paragraphs = captionRaw
+          ? captionRaw.split(/\n{2,}|\n/).map(s => s.trim()).filter(Boolean)
+          : ['View this post on Instagram.'];
+
+        return {
+          handle: handle,
+          avatar: avatar,
+          verified: false,
+          date: formatRelativeDate(p.timestamp),
+          image: image,
+          videoUrl: p.mediaType === 'VIDEO' ? mediaUrl : '',
+          alt: truncateCaption(captionRaw || ('Instagram post by @' + handle), 90),
+          badge: p.mediaType === 'CAROUSEL_ALBUM' ? 'carousel' : (p.mediaType === 'VIDEO' ? 'reel' : 'none'),
+          captionShort: truncateCaption(captionRaw, 150),
+          captionFull: paragraphs,
+          likes: typeof p.likeCount === 'number' ? p.likeCount : null,
+          comments: typeof p.commentsCount === 'number' ? p.commentsCount : null,
+          permalink: sanitizeUrl(p.permalink, profileFallback)
+        };
+      });
+    }
+
+    fetch(BEHOLD_FEED_URL)
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(data => {
+        const mapped = mapBeholdPosts(data);
+        updateLiveHeader(data, mapped.length);
+        if (mapped.length > 0) {
+          renderLiveCards(mapped);
+        }
+      })
+      .catch(() => {
+        if (liveBadgeText) liveBadgeText.textContent = 'Clinic Highlights';
+        if (liveSub) liveSub.textContent = 'Follow @uchehope6 on Instagram for latest updates';
+      });
+
+    function openShareModal(idx) {
+      if (!shareModal) return;
+      const post = postsData[idx];
+      const shareUrl = (post && post.permalink) ? post.permalink : igProfileUrl;
+      const shareText = encodeURIComponent((post ? post.captionShort : 'KRISTUS CLINIC CENTRE LIMITED') + ' ' + shareUrl);
+      const encUrl = encodeURIComponent(shareUrl);
+
+      if (copyInput) copyInput.value = shareUrl;
+      if (copyBtn) copyBtn.textContent = 'Copy';
+
+      if (shareLinks) {
+        shareLinks.innerHTML =
+          '<a class="ig-share-icon-link" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + shareText + '" title="WhatsApp">WA</a>' +
+          '<a class="ig-share-icon-link" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=' + encUrl + '" title="Facebook">f</a>' +
+          '<a class="ig-share-icon-link" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=' + shareText + '" title="X">X</a>' +
+          '<a class="ig-share-icon-link" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encUrl + '" title="LinkedIn">in</a>' +
+          '<a class="ig-share-icon-link" href="mailto:kristusclinic6@gmail.com?subject=KRISTUS%20CLINIC%20Update&body=' + shareText + '" title="Email">@</a>';
+      }
+
+      shareModal.classList.add('active');
+    }
+
+    function openPopup(startIdx) {
+      if (!popupModal || !popupScroll || !postsData.length) return;
+      const safeStart = Math.max(0, Math.min(startIdx, postsData.length - 1));
+      const ordered = [...postsData.slice(safeStart), ...postsData.slice(0, safeStart)];
+      popupScroll.innerHTML = ordered.map((post, i) => {
+        const realIdx = (safeStart + i) % postsData.length;
+        const paras = post.captionFull.map(p => '<p>' + formatHashtags(p) + '</p>').join('');
+        const profileHref = escapeHtml(igProfileUrl);
+        const postHref = escapeHtml(post.permalink || igProfileUrl);
+        const mediaHtml = post.videoUrl
+          ? '<video controls playsinline poster="' + escapeHtml(post.image) + '" src="' + escapeHtml(post.videoUrl) + '"></video>'
+          : '<img src="' + escapeHtml(post.image) + '" alt="' + escapeHtml(post.alt) + '"/>';
+        const metricsHtml = (typeof post.likes === 'number' || typeof post.comments === 'number')
+          ? '<div class="ig-card-metrics">' +
+              (typeof post.likes === 'number'
+                ? '<span class="ig-metric-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>' + post.likes + '</span></span>'
+                : '') +
+              (typeof post.comments === 'number'
+                ? '<span class="ig-metric-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>' + post.comments + '</span></span>'
+                : '') +
+            '</div>'
+          : '<a href="' + postHref + '" target="_blank" rel="noopener noreferrer" class="ig-card-view-link">View on Instagram</a>';
+
+        return '<div class="ig-popup-post">' +
+          '<div class="ig-popup-post-header">' +
+            '<div class="ig-card-author">' +
+              '<a href="' + profileHref + '" target="_blank" rel="noopener noreferrer"><img src="' + escapeHtml(post.avatar) + '" alt="' + escapeHtml(post.handle) + '" class="ig-card-avatar"/></a>' +
+              '<div class="ig-card-author-meta">' +
+                '<div class="ig-card-handle-row"><a href="' + profileHref + '" target="_blank" rel="noopener noreferrer" class="ig-card-handle">@' + escapeHtml(post.handle) + '</a></div>' +
+                '<div class="ig-card-date">' + escapeHtml(post.date) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="ig-popup-header-right">' +
+              '<a href="' + profileHref + '" target="_blank" rel="noopener noreferrer" class="ig-follow-pill">Follow</a>' +
+              '<a href="' + postHref + '" target="_blank" rel="noopener noreferrer" class="ig-card-source-icon" aria-label="View on Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="#E1306C" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" stroke="#E1306C" stroke-width="2.2"/><circle cx="17.5" cy="6.5" r="1.2" fill="#E1306C"/></svg></a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ig-popup-media">' + mediaHtml + '</div>' +
+          '<div class="ig-popup-caption">' + paras + '</div>' +
+          '<div class="ig-card-footer">' +
+            metricsHtml +
+            '<button type="button" class="ig-share-btn" data-ig-popup-share="' + realIdx + '">Share</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      popupScroll.querySelectorAll('[data-ig-popup-share]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openShareModal(parseInt(btn.getAttribute('data-ig-popup-share'), 10));
+        });
+      });
+
+      popupModal.classList.add('active');
+      popupModal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
 
-    function closeDept() {
-      modal.classList.remove('active');
+    function closePopup() {
+      if (popupModal) popupModal.classList.remove('active');
       document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('.dept-service-trigger').forEach(el => {
-      el.addEventListener('click', function(e) {
-        e.preventDefault();
-        const idx = parseInt(this.getAttribute('data-dept-index'), 10);
-        openDept(idx);
-      });
+    track.addEventListener('click', function(e) {
+      const shareBtn = e.target.closest('.ig-share-btn');
+      if (shareBtn) {
+        e.stopPropagation();
+        const shareIdx = parseInt(shareBtn.getAttribute('data-ig-share'), 10);
+        if (!Number.isNaN(shareIdx)) openShareModal(shareIdx);
+        return;
+      }
+      if (e.target.closest('a')) return;
+      const card = e.target.closest('.ig-post-card');
+      if (!card) return;
+      const cardIdx = parseInt(card.getAttribute('data-ig-index'), 10);
+      if (!Number.isNaN(cardIdx)) openPopup(cardIdx);
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeDept);
-    modal.addEventListener('click', function(e) {
-      if (e.target === modal) closeDept();
-    });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeDept();
+    if (popupCloseBtn) popupCloseBtn.addEventListener('click', closePopup);
+    if (popupModal) {
+      popupModal.addEventListener('click', e => {
+        if (e.target === popupModal) closePopup();
+      });
+    }
+    if (shareCloseBtn) shareCloseBtn.addEventListener('click', () => shareModal.classList.remove('active'));
+    if (shareModal) {
+      shareModal.addEventListener('click', e => {
+        if (e.target === shareModal) shareModal.classList.remove('active');
+      });
+    }
+    if (copyBtn && copyInput) {
+      copyBtn.addEventListener('click', () => {
+        copyInput.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(copyInput.value).catch(() => {});
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (shareModal && shareModal.classList.contains('active')) shareModal.classList.remove('active');
+        else if (popupModal && popupModal.classList.contains('active')) closePopup();
       }
     });
   })();

@@ -1542,254 +1542,6 @@ a[class*="webflow-badge"],
 }
 
 /* ========================================================
-   CLINICAL DEPARTMENTS GRID (PALMARS HOSPITAL STYLE)
-   ======================================================== */
-.palmars-services-area {
-  padding: 60px 0 30px;
-}
-
-.palmars-section-header {
-  margin-bottom: 12px;
-}
-
-.palmars-services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-  margin-top: 20px;
-}
-
-.palmars-services-col {
-  display: flex;
-}
-
-.palmars-services-item {
-  border: 1px solid #ddd;
-  background: #050606;
-  border-radius: 4px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.palmars-services-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
-}
-
-.palmars-services-photo {
-  background-size: cover;
-  background-position: top center;
-  background-repeat: no-repeat;
-  height: 225px;
-  width: 100%;
-  flex-shrink: 0;
-}
-
-.palmars-services-text {
-  background: #050606;
-  color: #ffffff;
-  border-top: 5px solid #33A0F8;
-  padding: 20px 18px 22px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-
-.palmars-services-text h3 {
-  margin-top: 0;
-  margin-bottom: 12px;
-  font-size: 19px;
-  line-height: 1.3;
-  font-weight: 700;
-}
-
-.palmars-services-text h3 a {
-  color: #33A0F8;
-  text-decoration: none;
-  text-transform: uppercase;
-  transition: color 0.3s ease;
-}
-
-.palmars-services-text h3 a:hover {
-  color: #6cc0ff;
-}
-
-.palmars-services-text p {
-  margin: 0 0 18px 0;
-  color: rgba(255, 255, 255, 0.9);
-  flex: 1;
-}
-
-.palmars-services-link {
-  margin-top: auto;
-}
-
-.palmars-services-link a {
-  display: inline-block;
-  font-size: 15px;
-  font-weight: 700;
-  background-color: #33A0F8;
-  color: #ffffff !important;
-  padding: 10px 28px;
-  text-transform: capitalize;
-  text-decoration: none;
-  box-shadow: 0px -3px 2px -1px #352f2f inset;
-  border-radius: 2px;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.palmars-services-link a:hover {
-  background-color: #1d8ae6;
-  color: #ffffff !important;
-}
-
-.palmars-services-link .palmars-arrows {
-  display: inline-block;
-  margin-left: 6px;
-}
-
-.palmars-services-link a:hover .palmars-arrows {
-  animation: palmars-services-icon 0.8s infinite;
-}
-
-@keyframes palmars-services-icon {
-  0% { transform: translateX(-3px); }
-  35% { transform: translateX(3px); }
-  100% { transform: translateX(-3px); }
-}
-
-@media (max-width: 991px) {
-  .palmars-services-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-  }
-}
-
-@media (max-width: 640px) {
-  .palmars-services-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-}
-
-/* Department Service Detail Modal */
-.dept-service-modal {
-  position: fixed;
-  inset: 0;
-  background: rgba(5, 10, 22, 0.78);
-  backdrop-filter: blur(4px);
-  z-index: 99999;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.dept-service-modal.active {
-  display: flex;
-}
-
-.dept-service-modal__dialog {
-  background: #ffffff;
-  border-radius: 8px;
-  max-width: 680px;
-  width: 100%;
-  overflow: hidden;
-  position: relative;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-  border-top: 5px solid #33A0F8;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.dept-service-modal__close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(5, 6, 6, 0.78);
-  color: #ffffff;
-  font-size: 22px;
-  line-height: 1;
-  cursor: pointer;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.dept-service-modal__image {
-  height: 230px;
-  background-size: cover;
-  background-position: center;
-  flex-shrink: 0;
-}
-
-.dept-service-modal__body {
-  padding: 24px 28px 28px;
-  overflow-y: auto;
-}
-
-.dept-service-modal__badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #33A0F8;
-  margin-bottom: 6px;
-}
-
-.dept-service-modal__title {
-  font-size: 24px;
-  font-weight: 800;
-  color: #12295F;
-  margin: 0 0 14px;
-}
-
-.dept-service-modal__desc {
-  font-size: 15.5px;
-  line-height: 1.7;
-  color: #334155;
-  margin: 0 0 22px;
-}
-
-.dept-service-modal__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.dept-service-modal__cta {
-  background: #33A0F8;
-  color: #ffffff !important;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 11px 22px;
-  border-radius: 4px;
-  font-size: 14.5px;
-}
-
-.dept-service-modal__call {
-  background: #12295F;
-  color: #ffffff !important;
-  text-decoration: none;
-  font-weight: 700;
-  padding: 11px 22px;
-  border-radius: 4px;
-  font-size: 14.5px;
-}
-
-/* ========================================================
    FULL PRACTICE AREAS GRID (NO CAROUSEL ON SERVICES PAGE)
    ======================================================== */
 .hk-all-cards-grid {
@@ -1974,4 +1726,701 @@ a[class*="webflow-badge"],
 .cta-info-card .text-regular-home {
   color: #1E293B !important;
   font-weight: 500;
+}
+
+/* ========================================================
+   PRACTICE CARD TOP IMAGE (FULL-BLEED, ZERO PADDING/RADIUS)
+   ======================================================== */
+.practice-card {
+  border-radius: 0 !important;
+}
+
+.practice-card-media {
+  width: calc(100% + 52px) !important;
+  height: 185px !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: -30px -26px 20px -26px !important;
+  overflow: hidden !important;
+  background-color: #F1F5F9 !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+.practice-card-img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  object-position: center 25% !important;
+  display: block !important;
+  transition: transform 0.45s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
+}
+
+.practice-card:hover .practice-card-img {
+  transform: scale(1.06) !important;
+}
+
+@media (max-width: 1024px) {
+  .practice-card-media {
+    width: calc(100% + 36px) !important;
+    margin: -24px -18px 18px -18px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .practice-card-media {
+    width: calc(100% + 40px) !important;
+    height: 170px !important;
+    margin: -24px -20px 16px -20px !important;
+  }
+}
+
+/* ========================================================
+   INSTAGRAM SOCIAL FEED (MARIE STOPES / ELFSIGHT STYLE)
+   ======================================================== */
+.kristus-ig-feed-section {
+  padding: 20px 0;
+  background: transparent;
+}
+
+.kristus-ig-widget-shell {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.kristus-ig-carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.kristus-ig-carousel-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.ig-post-card {
+  flex: 0 0 calc((100% - 20px) / 2);
+  width: calc((100% - 20px) / 2);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  box-sizing: border-box;
+  font-family: 'Inter', Arial, sans-serif;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ig-post-card:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.ig-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+}
+
+.ig-card-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ig-card-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e5e7eb;
+  flex-shrink: 0;
+}
+
+.ig-card-author-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ig-card-handle-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+a.ig-card-handle,
+.ig-card-handle {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111111;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ig-verified-badge {
+  flex-shrink: 0;
+}
+
+.ig-card-date {
+  font-size: 11.5px;
+  color: #737373;
+  line-height: 1.2;
+}
+
+.ig-card-source-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ig-card-caption-wrap {
+  padding: 2px 16px 12px;
+}
+
+.ig-card-caption {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #1a1a1a;
+  margin: 0 0 4px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+a.ig-hashtag,
+.ig-hashtag {
+  text-decoration: none;
+  color: #0095F6;
+}
+
+.ig-read-more-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #0095F6;
+  cursor: pointer;
+}
+
+.ig-read-more-btn:hover {
+  text-decoration: underline;
+}
+
+.ig-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #f3f4f6;
+  overflow: hidden;
+  flex: 1 0 auto;
+}
+
+.ig-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.ig-post-card:hover .ig-card-img {
+  transform: scale(1.02);
+}
+
+.ig-card-media-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+}
+
+.ig-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: #555555;
+  border-top: 1px solid #f3f4f6;
+}
+
+.ig-card-metrics {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ig-metric-btn,
+.ig-share-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: #555555;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.ig-metric-btn:hover,
+.ig-share-btn:hover {
+  color: #111111;
+}
+
+/* Carousel Hover Arrows (32x32 dark translucent circles on outer edges) */
+.kristus-ig-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(17, 17, 17, 0.72);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.25s ease, background-color 0.2s ease;
+}
+
+.kristus-ig-arrow.prev {
+  left: -16px;
+}
+
+.kristus-ig-arrow.next {
+  right: -16px;
+}
+
+.kristus-ig-widget-shell:hover .kristus-ig-arrow {
+  opacity: 1;
+}
+
+.kristus-ig-arrow:hover {
+  background: rgba(17, 17, 17, 0.92);
+}
+
+.kristus-ig-arrow.is-disabled {
+  display: none;
+}
+
+/* Pagination Dots */
+.kristus-ig-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.kristus-ig-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #d1d5db;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.kristus-ig-dot.active {
+  background: #111111;
+  transform: scale(1.15);
+}
+
+/* Popup Modal (Centered 600px scrollable vertical column) */
+.ig-popup-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  z-index: 99999;
+  display: none;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 28px 16px;
+}
+
+.ig-popup-modal.active {
+  display: flex;
+}
+
+.ig-popup-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 100001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ig-popup-scroll {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: auto 0;
+}
+
+.ig-popup-post {
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.ig-popup-post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+}
+
+.ig-popup-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ig-follow-pill {
+  border: 1.5px solid #0095F6;
+  color: #0095F6;
+  background: transparent;
+  border-radius: 9999px;
+  padding: 4px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ig-follow-pill:hover {
+  background: #0095F6;
+  color: #ffffff;
+}
+
+.ig-popup-media img {
+  width: 100%;
+  max-height: 540px;
+  object-fit: cover;
+  display: block;
+}
+
+.ig-popup-caption {
+  padding: 16px 18px 8px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #1a1a1a;
+}
+
+.ig-popup-caption p {
+  margin: 0 0 10px 0;
+}
+
+/* Nested Share Modal */
+.ig-share-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 100005;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.ig-share-modal.active {
+  display: flex;
+}
+
+.ig-share-dialog {
+  background: #ffffff;
+  border-radius: 12px;
+  max-width: 390px;
+  width: 100%;
+  padding: 20px 22px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.ig-share-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.ig-share-header h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.ig-share-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f6;
+  color: #333333;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ig-share-subtitle {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.ig-share-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ig-share-icon-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ig-share-icon-link:hover {
+  border-color: #0095F6;
+  background: #f0f9ff;
+}
+
+.ig-copy-row {
+  display: flex;
+  gap: 8px;
+}
+
+.ig-copy-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  color: #374151;
+  background: #f9fafb;
+}
+
+.ig-copy-btn {
+  background: #0095F6;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .ig-post-card {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+  .kristus-ig-arrow {
+    opacity: 0.92;
+  }
+  .kristus-ig-arrow.prev {
+    left: 6px;
+  }
+  .kristus-ig-arrow.next {
+    right: 6px;
+  }
+}
+
+a.ig-card-handle:hover,
+a.ig-hashtag:hover {
+  text-decoration: underline;
+}
+
+/* Live Feed Header Bar (Behold Integration) */
+.ig-live-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+.ig-live-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ig-live-avatar-link {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.ig-live-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #E1306C;
+  padding: 1px;
+  background: #ffffff;
+}
+
+.ig-live-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ig-live-handle-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ig-live-handle {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111111;
+  text-decoration: none;
+}
+
+.ig-live-handle:hover {
+  text-decoration: underline;
+}
+
+.ig-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 9999px;
+  padding: 2px 8px;
+}
+
+.ig-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.ig-live-sub {
+  font-size: 12.5px;
+  color: #6b7280;
+  line-height: 1.35;
+}
+
+.ig-live-follow-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0095F6;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.ig-live-follow-btn:hover {
+  background: #0081d6;
+  color: #ffffff;
+}
+
+.ig-card-view-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: #0095F6;
+  text-decoration: none;
+}
+
+.ig-card-view-link:hover {
+  text-decoration: underline;
+}
+
+.ig-popup-media video {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+  background: #111111;
+}
+
+@media (max-width: 600px) {
+  .ig-live-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ig-live-follow-btn {
+    width: 100%;
+  }
 }
