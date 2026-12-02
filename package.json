@@ -1,7 +1,7 @@
 {
   "name": "hospital-kristus-clinic",
   "version": "1.0.0",
-  "description": "Hospital Kristus Clinic Static Website",
+  "description": "KRISTUS CLINIC CENTRE LIMITED Static Website",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -12,6 +12,6 @@
     "healthcare",
     "website"
   ],
-  "author": "Hospital Kristus Clinic",
+  "author": "KRISTUS CLINIC CENTRE LIMITED",
   "license": "ISC"
 }

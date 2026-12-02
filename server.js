@@ -57,7 +57,7 @@ const server = http.createServer((req, res) => {
 
 server.listen(PORT, () => {
   console.log(`\n==================================================`);
-  console.log(` Hospital Kristus Clinic Web Server is Running!`);
+  console.log(` KRISTUS CLINIC CENTRE LIMITED Web Server is Running!`);
   console.log(` Local URL: http://localhost:${PORT}/`);
   console.log(` Serving:   ${BASE_DIR}`);
   console.log(`==================================================\n`);

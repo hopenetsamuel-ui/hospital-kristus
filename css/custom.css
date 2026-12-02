@@ -1399,9 +1399,9 @@ a[class*="webflow-badge"],
     max-width: 100% !important;
     max-height: 114px !important;
     padding: 8px 14px !important;
-    background: rgba(255, 255, 255, 0.94) !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
+    background: rgba(255, 255, 255, 0.55) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
     border-radius: 8px !important;
     border: 1px solid rgba(255, 255, 255, 0.8) !important;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12) !important;
@@ -1426,7 +1426,7 @@ a[class*="webflow-badge"],
     font-size: 0.72rem !important; /* ~11.5px */
     line-height: 1.25 !important;
     margin-bottom: 6px !important;
-    color: #4A5568 !important;
+    color: #1E293B !important;
     display: -webkit-box !important;
     -webkit-line-clamp: 1 !important;
     -webkit-box-orient: vertical !important;
@@ -1530,4 +1530,448 @@ a[class*="webflow-badge"],
     padding: 8px 16px !important;
     font-size: 0.82rem !important;
   }
+}
+
+/* ========================================================
+   HIGHLIGHTS GRID (2-CARD BALANCED LAYOUT)
+   ======================================================== */
+@media screen and (min-width: 768px) {
+  .highlights-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ========================================================
+   CLINICAL DEPARTMENTS GRID (PALMARS HOSPITAL STYLE)
+   ======================================================== */
+.palmars-services-area {
+  padding: 60px 0 30px;
+}
+
+.palmars-section-header {
+  margin-bottom: 12px;
+}
+
+.palmars-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.palmars-services-col {
+  display: flex;
+}
+
+.palmars-services-item {
+  border: 1px solid #ddd;
+  background: #050606;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.palmars-services-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.palmars-services-photo {
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  height: 225px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.palmars-services-text {
+  background: #050606;
+  color: #ffffff;
+  border-top: 5px solid #33A0F8;
+  padding: 20px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.palmars-services-text h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.palmars-services-text h3 a {
+  color: #33A0F8;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.palmars-services-text h3 a:hover {
+  color: #6cc0ff;
+}
+
+.palmars-services-text p {
+  margin: 0 0 18px 0;
+  color: rgba(255, 255, 255, 0.9);
+  flex: 1;
+}
+
+.palmars-services-link {
+  margin-top: auto;
+}
+
+.palmars-services-link a {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  background-color: #33A0F8;
+  color: #ffffff !important;
+  padding: 10px 28px;
+  text-transform: capitalize;
+  text-decoration: none;
+  box-shadow: 0px -3px 2px -1px #352f2f inset;
+  border-radius: 2px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.palmars-services-link a:hover {
+  background-color: #1d8ae6;
+  color: #ffffff !important;
+}
+
+.palmars-services-link .palmars-arrows {
+  display: inline-block;
+  margin-left: 6px;
+}
+
+.palmars-services-link a:hover .palmars-arrows {
+  animation: palmars-services-icon 0.8s infinite;
+}
+
+@keyframes palmars-services-icon {
+  0% { transform: translateX(-3px); }
+  35% { transform: translateX(3px); }
+  100% { transform: translateX(-3px); }
+}
+
+@media (max-width: 991px) {
+  .palmars-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .palmars-services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Department Service Detail Modal */
+.dept-service-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 22, 0.78);
+  backdrop-filter: blur(4px);
+  z-index: 99999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.dept-service-modal.active {
+  display: flex;
+}
+
+.dept-service-modal__dialog {
+  background: #ffffff;
+  border-radius: 8px;
+  max-width: 680px;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  border-top: 5px solid #33A0F8;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.dept-service-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(5, 6, 6, 0.78);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dept-service-modal__image {
+  height: 230px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.dept-service-modal__body {
+  padding: 24px 28px 28px;
+  overflow-y: auto;
+}
+
+.dept-service-modal__badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #33A0F8;
+  margin-bottom: 6px;
+}
+
+.dept-service-modal__title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #12295F;
+  margin: 0 0 14px;
+}
+
+.dept-service-modal__desc {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: #334155;
+  margin: 0 0 22px;
+}
+
+.dept-service-modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dept-service-modal__cta {
+  background: #33A0F8;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 4px;
+  font-size: 14.5px;
+}
+
+.dept-service-modal__call {
+  background: #12295F;
+  color: #ffffff !important;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 11px 22px;
+  border-radius: 4px;
+  font-size: 14.5px;
+}
+
+/* ========================================================
+   FULL PRACTICE AREAS GRID (NO CAROUSEL ON SERVICES PAGE)
+   ======================================================== */
+.hk-all-cards-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin: 24px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .hk-all-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hk-all-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ========================================================
+   ABOUT PAGE: MISSION, VISION & OPERATING PHILOSOPHY
+   ======================================================== */
+.about-page__mission {
+  padding: 70px 0 10px;
+  background: #ffffff;
+}
+
+.about-page__mission-inner {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+}
+
+.about-page__mission-card {
+  border: 1.5px solid #cce5f5;
+  border-radius: 16px;
+  padding: 36px 28px;
+  background: #ffffff;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.about-page__mission-card:hover {
+  border-color: #0a7abf;
+  box-shadow: 0 8px 32px rgba(10, 122, 191, 0.14);
+  transform: translateY(-3px);
+}
+
+.about-page__mission-icon {
+  width: 52px;
+  height: 52px;
+  background: #e8f4fc;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a7abf;
+  margin-bottom: 20px;
+}
+
+.about-page__mission-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0d1f2d;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.about-page__mission-card p {
+  font-size: 0.92rem;
+  color: #56748e;
+  line-height: 1.75;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.about-page__mission-card p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .about-page__mission {
+    padding: 50px 0 10px;
+  }
+  .about-page__mission-inner {
+    grid-template-columns: 1fr;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+/* ========================================================
+   ABOUT PAGE: 3-IMAGE GALLERY ABOVE MISSION & VISION
+   ======================================================== */
+.about-page__hero-gallery {
+  margin: 50px auto 0;
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-page__hero-main-img {
+  width: 100%;
+  height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.about-page__hero-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.about-page__hero-main-img:hover img {
+  transform: scale(1.03);
+}
+
+.about-page__hero-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.about-page__hero-sub-img {
+  height: 200px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.about-page__hero-sub-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.about-page__hero-sub-img:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .about-page__hero-sub-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-page__hero-main-img {
+    height: 300px;
+  }
+  .about-page__hero-sub-img {
+    height: 160px;
+  }
+}
+
+/* ========================================================
+   HERO CARD: MORE TRANSPARENT GLOSSY GLASS BACKGROUND
+   ======================================================== */
+.cta-info-card {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.65)) !important;
+  background-color: transparent !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.48) !important;
+  box-shadow: 0 8px 32px rgba(18, 41, 95, 0.12) !important;
+}
+
+.cta-info-card .text-regular-home {
+  color: #1E293B !important;
+  font-weight: 500;
 }

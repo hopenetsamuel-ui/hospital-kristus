@@ -1,7 +1,7 @@
-// Main JavaScript for Hospital Kristus Clinic
+// Main JavaScript for KRISTUS CLINIC CENTRE LIMITED
 
 document.addEventListener('DOMContentLoaded', function () {
-  console.log('Hospital Kristus Clinic website initialized.');
+  console.log('KRISTUS CLINIC CENTRE LIMITED website initialized.');
 
   // ========================================================
   // 1. REMOVE FLOATING "MADE IN WEBFLOW" BADGE
@@ -218,9 +218,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       setTimeout(() => {
         if (form.id.includes('appointment') || form.getAttribute('action')?.includes('appointment') || window.location.pathname.includes('appointment')) {
-          showToast('Thank you! Your appointment at Hospital Kristus Clinic has been booked. A confirmation SMS/Email has been dispatched.');
+          showToast('Thank you! Your appointment at KRISTUS CLINIC CENTRE LIMITED has been booked. A confirmation SMS/Email has been dispatched.');
         } else {
-          showToast('Thank you! Your message has been sent to Hospital Kristus Clinic. Our team will contact you shortly.');
+          showToast('Thank you! Your message has been sent to KRISTUS CLINIC CENTRE LIMITED. Our team will contact you shortly.');
         }
 
         form.reset();
@@ -446,6 +446,56 @@ document.addEventListener('DOMContentLoaded', function () {
       if (e.key === 'Escape' && dropdown.classList.contains('is-open')) {
         dropdown.classList.remove('is-open');
         header.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
+
+  // ========================================================
+  // 10. CLINICAL DEPARTMENTS DETAIL MODAL (OUR SERVICES PAGE)
+  // ========================================================
+  (function initDeptServiceModal() {
+    const modal = document.getElementById('deptServiceModal');
+    if (!modal) return;
+
+    const deptServices = [{"title":"ACCIDENTS AND EMERGENCY","image":"images/dept-service-7.jpg","full":"A major issue in accident and emergency medicine remains the optimal management of victims of trauma. When trauma care is fragmented and disorganized it has an unacceptably bad outcome. When prehospital care of the accident victim is suboptimal and patients are taken to hospitals without regard to surgical availability, it results in increased morbidity and mortality. At KRISTUS CLINIC CENTRE LIMITED, we have effective triage guidelines ensuring that the right patients receive the right treatment at the right time, thereby facilitating good outcomes and saving lives. Care is provided 24 hours a day by a multidisciplinary team in anesthesia, accident and emergency medicine, general and orthopaedic surgery, and intensive care.","query":"emergency"},{"title":"CARDIOLOGY","image":"images/dept-service-8.jpg","full":"Cardiovascular Diseases (CVDs) are a leading cause of health complications globally. People with cardiovascular disease or those at high cardiovascular risk—due to hypertension, diabetes, hyperlipidaemia, or established heart conditions—need early detection and expert medical management. Our cardiology specialists at KRISTUS CLINIC CENTRE LIMITED provide thorough cardiac risk assessments, ECG screening, diagnostic evaluation, counselling, and tailored medication management to protect long-term heart health.","query":"cardiology"},{"title":"GENERAL SURGERY","image":"images/dept-service-9.jpg","full":"Surgical operations must satisfy three essential conditions: procedures must be performed without pain, haemorrhage must be prevented or controlled, and the surgical wound must heal cleanly. Through strict aseptic protocols, experienced surgeons, and safe, effective anaesthesia at KRISTUS CLINIC CENTRE LIMITED, we deliver reliable general and elective surgical interventions focused on rapid recovery and optimal patient outcomes.","query":"surgical"},{"title":"GASTROENTEROLOGY","image":"images/dept-service-10.jpg","full":"Gastroenterology focuses on the digestive system and its disorders along the entire gastrointestinal tract—from the esophagus, stomach, and small intestine to the colon, rectum, liver, gallbladder, biliary tract, and pancreas. Specialists at KRISTUS CLINIC CENTRE LIMITED combine comprehensive internal medicine expertise with diagnostic endoscopy and consultative care to diagnose and treat motility, digestive, and hepatobiliary conditions.","query":"medical-services"},{"title":"NEUROLOGY","image":"images/dept-service-11.jpg","full":"Support and protection of the brain and nervous system are central to patient well-being. Every nervous system process governs sensation, movement, memory, and communication. At KRISTUS CLINIC CENTRE LIMITED, we provide evaluation and compassionate management for both adult and pediatric neurological conditions, including headaches, seizures, stroke follow-up, neuromuscular disorders, sleep disturbances, and developmental conditions.","query":"specialist"},{"title":"OBSTETRICS AND GYNAECOLOGY","image":"images/dept-service-12.jpeg","full":"KRISTUS CLINIC CENTRE LIMITED offers comprehensive medical, obstetric, and diagnostic services supporting every woman and newborn from pre-reproductive years through pregnancy, childbirth, and menopause. Our specialists provide antenatal and postnatal guidance, safe normal and high-risk pregnancy delivery, pelvic medicine, and gynaecological surgery with compassionate, individualized care.","query":"antenatal"},{"title":"ORTHOPAEDICS","image":"images/dept-service-13.jpg","full":"Our orthopaedic team at KRISTUS CLINIC CENTRE LIMITED provides comprehensive musculoskeletal care for children and adults, covering fractures, joint injuries, arthritis, and spine disorders. By integrating inpatient surgical management with structured outpatient care and rehabilitation, we help patients restore mobility safely.","query":"orthopedics"},{"title":"PAEDIATRICS","image":"images/dept-service-14.jpg","full":"Every infant, child, and adolescent deserves attentive, high-quality healthcare. Our paediatric unit at KRISTUS CLINIC CENTRE LIMITED provides routine child wellness checks, childhood immunizations, growth monitoring, acute illness management, and dedicated adolescent medical care in a warm, child-friendly setting.","query":"pediatrics"},{"title":"PHARMACY","image":"images/dept-service-15.jpg","full":"Clinical pharmacy requires deep knowledge of therapeutics, disease processes, and medication safety. At KRISTUS CLINIC CENTRE LIMITED, our licensed pharmacists dispense quality-assured medications alongside clear patient counselling, drug interaction monitoring, and therapeutic coordination with your attending doctors.","query":"medical-services"},{"title":"RADIOLOGY","image":"images/dept-service-16.jpg","full":"KRISTUS CLINIC CENTRE LIMITED provides diagnostic imaging and radiology services utilizing low-dose digital protocols with fast turnaround times. Our radiologists and imaging technologists prioritize patient comfort and diagnostic accuracy so your physician receives clear reports promptly to guide treatment.","query":"laboratory"},{"title":"ULTRASONOGRAPHY","image":"images/dept-service-17.jpg","full":"Ultrasonography is one of the safest, non-invasive diagnostic imaging methods available in modern medicine. At KRISTUS CLINIC CENTRE LIMITED, our ultrasound services cover obstetric pregnancy scans (including Doppler), gynaecological pelvic evaluations, abdominal imaging, paediatric scans, cardiac echo, and soft-tissue diagnostics.","query":"ultrasound"},{"title":"WELLNESS CLINIC","image":"images/dept-service-18.jpg","full":"Preventive wellness screening at KRISTUS CLINIC CENTRE LIMITED helps detect hidden risks early through comprehensive health checks including height/weight assessment, blood pressure monitoring, cholesterol profiling, blood sugar testing, throat exams, ECG, and chest imaging. Call 09164205483 for wellness package details.","query":"virtual-care"},{"title":"INTENSIVE CARE UNIT (ICU)","image":"images/dept-service-27.jpg","full":"Our Intensive Care Unit (ICU) at KRISTUS CLINIC CENTRE LIMITED is a dedicated high-acuity department providing continuous 24/7 critical care monitoring, life-support stabilization, and specialized medical intervention for patients recovering from severe illness, trauma, or complex surgical procedures.","query":"emergency"},{"title":"DENTISTRY","image":"images/dept-service-28.jpg","full":"Dentistry focuses on preventive and restorative care for the teeth, gums, and mouth. At KRISTUS CLINIC CENTRE LIMITED, our dental professionals provide oral health examinations, preventive cleanings, restorative fillings, dental hygiene education, and management of oral conditions using modern clinical equipment.","query":"medical-services"}];
+    const imgEl = document.getElementById('deptModalImage');
+    const titleEl = document.getElementById('deptModalTitle');
+    const descEl = document.getElementById('deptModalDesc');
+    const bookEl = document.getElementById('deptModalBookBtn');
+    const closeBtn = document.getElementById('deptModalCloseBtn');
+
+    function openDept(idx) {
+      const item = deptServices[idx];
+      if (!item) return;
+      if (imgEl) imgEl.style.backgroundImage = "url('" + item.image + "')";
+      if (titleEl) titleEl.textContent = item.title;
+      if (descEl) descEl.textContent = item.full;
+      if (bookEl) bookEl.href = 'make-appointment.html?service=' + encodeURIComponent(item.query);
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDept() {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.dept-service-trigger').forEach(el => {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        const idx = parseInt(this.getAttribute('data-dept-index'), 10);
+        openDept(idx);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDept);
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) closeDept();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && modal.classList.contains('active')) {
+        closeDept();
       }
     });
   })();
