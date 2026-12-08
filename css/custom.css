@@ -789,14 +789,45 @@ a[class*="webflow-badge"],
   }
 }
 
-/* Button hover transitions */
+/* Button styles & hover transitions */
+.primary-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  background: var(--color-primary) !important;
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+  padding: 14px 32px !important;
+  border-radius: 9999px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 16px rgba(16, 138, 86, 0.28) !important;
+}
+
+.primary-button .icon-btn {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.25s ease;
+}
+
+.primary-button:hover .icon-btn {
+  transform: translateX(3px);
+}
+
 .primary-button, .button-secondary, .header-button {
   transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
 }
 
 .primary-button:hover, .header-button:hover {
+  background: var(--color-primary-dark) !important;
+  background-color: var(--color-primary-dark) !important;
+  color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(16, 138, 86, 0.25) !important;
+  box-shadow: 0 8px 24px rgba(16, 138, 86, 0.38) !important;
 }
 
 
@@ -1393,44 +1424,48 @@ a[class*="webflow-badge"],
     display: none !important;
   }
 
-  /* Multi-Specialty Card resized to occupy exactly ~20% of the hero image (560px * 20% = ~112px) */
+  /* Multi-Specialty Card expands cleanly to display full heading and write-up with transparent frosted glass */
   .cta-info-card {
     width: 100% !important;
     max-width: 100% !important;
-    max-height: 114px !important;
-    padding: 8px 14px !important;
-    background: rgba(255, 255, 255, 0.55) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 14px 16px !important;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.30), rgba(255, 255, 255, 0.44)) !important;
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    backdrop-filter: blur(10px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
     border-radius: 8px !important;
-    border: 1px solid rgba(255, 255, 255, 0.8) !important;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    box-shadow: 0 6px 24px rgba(15, 31, 75, 0.14) !important;
     margin-bottom: 0 !important;
-    overflow: hidden !important;
+    overflow: visible !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
   }
 
   .heading-home.hero-title {
-    font-size: 1.05rem !important; /* ~16.5px */
-    line-height: 1.2 !important;
+    font-size: 1.12rem !important;
+    line-height: 1.25 !important;
     margin-top: 0 !important;
-    margin-bottom: 2px !important;
+    margin-bottom: 6px !important;
     font-weight: 700 !important;
-    color: #12295F !important;
+    color: #0D1F4B !important;
     letter-spacing: -0.2px !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
   }
 
   .text-regular-home {
-    font-size: 0.72rem !important; /* ~11.5px */
-    line-height: 1.25 !important;
-    margin-bottom: 6px !important;
-    color: #1E293B !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 1 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
+    font-size: 0.82rem !important;
+    line-height: 1.42 !important;
+    margin-bottom: 10px !important;
+    color: #0F172A !important;
+    font-weight: 500 !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.45);
   }
 
   .fade-in-up-load-1 {
@@ -1712,20 +1747,53 @@ a[class*="webflow-badge"],
 }
 
 /* ========================================================
-   HERO CARD: MORE TRANSPARENT GLOSSY GLASS BACKGROUND
+   HERO CARD: TRANSPARENT FROSTED GLASS WITH FULL WRITE-UP
    ======================================================== */
 .cta-info-card {
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.65)) !important;
-  background-color: transparent !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.48) !important;
-  box-shadow: 0 8px 32px rgba(18, 41, 95, 0.12) !important;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.42)) !important;
+  background-color: rgba(255, 255, 255, 0.22) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(135%) !important;
+  backdrop-filter: blur(10px) saturate(135%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 8px 32px rgba(15, 31, 75, 0.14) !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.cta-info-card .heading-home.hero-title {
+  color: #0D1F4B !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
 }
 
 .cta-info-card .text-regular-home {
-  color: #1E293B !important;
+  color: #0F172A !important;
   font-weight: 500;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+@media (min-width: 768px) {
+  .home-paralax {
+    padding-top: 150px !important;
+  }
+  .cta-info-card-inner {
+    max-width: 680px !important;
+  }
+  .cta-info-card {
+    max-width: 680px !important;
+    padding: 40px 44px !important;
+  }
+  .cta-info-card .heading-home.hero-title {
+    font-size: clamp(28px, 3.1vw, 44px) !important;
+    line-height: 1.15 !important;
+    margin-bottom: 16px !important;
+  }
+  .cta-info-card .text-regular-home {
+    max-width: 100% !important;
+    font-size: 16px !important;
+    line-height: 1.55 !important;
+    margin-bottom: 28px !important;
+  }
 }
 
 /* ========================================================
@@ -2422,5 +2490,414 @@ a.ig-hashtag:hover {
   }
   .ig-live-follow-btn {
     width: 100%;
+  }
+}
+
+/* ========================================================
+   ACCEPTED HMO & HEALTH INSURANCE PARTNERS SHOWCASE
+   ======================================================== */
+.hmo-partners-block {
+  padding: 56px 0 64px;
+  text-align: center;
+}
+
+.hmo-partners-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #21ae64;
+  background: rgba(33, 174, 100, 0.1);
+  border: 1px solid rgba(33, 174, 100, 0.24);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  margin-bottom: 14px;
+}
+
+.hmo-partners-title {
+  font-family: 'Schibsted Grotesk', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+.hmo-partners-subtitle {
+  max-width: 680px;
+  margin: 0 auto 32px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+.hmo-partners-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+  max-width: 1080px;
+  margin: 0 auto 28px;
+}
+
+.hmo-partner-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px 14px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hmo-partner-card:hover {
+  transform: translateY(-2px);
+  border-color: #21ae64;
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
+}
+
+.hmo-partner-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(14, 116, 144, 0.08);
+  color: #0e7490;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hmo-partner-name {
+  font-family: 'Schibsted Grotesk', Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.hmo-partner-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #21ae64;
+}
+
+.hmo-partners-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.hmo-verify-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #14213d;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.hmo-verify-btn:hover {
+  background: #1d3557;
+  color: #ffffff;
+}
+
+.hmo-verify-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hmo-verify-call:hover {
+  border-color: #111827;
+  background: #f9fafb;
+  color: #111827;
+}
+
+@media (max-width: 767px) {
+  .hmo-partners-title {
+    font-size: 25px;
+  }
+  .hmo-partners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ========================================================
+   "HERE FOR YOU" BANNER SECTION (MARIE STOPES STYLE)
+   ======================================================== */
+.kristus-here-for-you-section {
+  width: 100%;
+  padding: 0 16px;
+}
+
+.here-for-you-block {
+  max-width: 1355px;
+  margin: 0 auto;
+  background-color: #283573;
+  color: #ffffff;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+  overflow: hidden;
+}
+
+.here-for-you-text {
+  flex: 1 1 50%;
+  min-width: 0;
+  padding: 40px 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.here-for-you-title {
+  font-family: 'Sanchez', Georgia, serif;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 16px 0;
+}
+
+.here-for-you-desc {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  color: #ffffff;
+  margin: 0 0 32px 0;
+  padding-top: 16px;
+}
+
+.here-for-you-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+
+.here-for-you-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 280px;
+  width: 366px;
+  max-width: 100%;
+  min-height: 54px;
+  padding: 13px 32px;
+  background-color: #ffffff;
+  color: #283573;
+  border-radius: 6px;
+  border: none;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.here-for-you-btn:hover {
+  background-color: #f1f5f9;
+  color: #283573;
+  transform: translateY(-1px);
+}
+
+.here-for-you-media {
+  flex: 1 1 50%;
+  min-width: 0;
+  height: 440px;
+}
+
+.here-for-you-media img {
+  width: 100%;
+  height: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 8px;
+  display: block;
+}
+
+@media (max-width: 992px) {
+  .here-for-you-actions {
+    flex-direction: column;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .kristus-here-for-you-section {
+    padding: 0 12px;
+  }
+  .here-for-you-block {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .here-for-you-text {
+    padding: 20px 24px 36px;
+    gap: 12px;
+  }
+  .here-for-you-title {
+    font-size: 24px;
+    line-height: 32px;
+    margin-bottom: 8px;
+  }
+  .here-for-you-desc {
+    font-size: 16px;
+    line-height: 25px;
+    padding-top: 8px;
+    margin-bottom: 20px;
+  }
+  .here-for-you-btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .here-for-you-media {
+    width: 100%;
+    height: 260px;
+  }
+  .here-for-you-media img {
+    max-height: 260px;
+  }
+}
+
+/* ========================================================
+   ABOUT PAGE AEO FAQ SECTION (#faqs) & FACTUAL METRICS
+   ======================================================== */
+.about-aeo-section {
+  padding: 64px 0 24px;
+  background: #ffffff;
+}
+
+.about-aeo-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.about-aeo-title {
+  font-family: 'Schibsted Grotesk', Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 10px 0;
+  line-height: 1.2;
+}
+
+.about-aeo-subtitle {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #4b5563;
+  margin: 0;
+}
+
+.about-aeo-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-aeo-item {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px 22px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-aeo-item[open] {
+  background: #ffffff;
+  border-color: rgba(33, 174, 100, 0.4);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+.about-aeo-question {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: 'Schibsted Grotesk', Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.about-aeo-question::-webkit-details-marker {
+  display: none;
+}
+
+.about-aeo-chevron {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(33, 174, 100, 0.12);
+  color: #15803d;
+  font-size: 18px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.about-aeo-item[open] .about-aeo-chevron {
+  transform: rotate(45deg);
+}
+
+.about-aeo-answer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #374151;
+}
+
+.about-aeo-answer a {
+  color: #15803d;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .about-aeo-section {
+    padding: 48px 0 16px;
+  }
+  .about-aeo-title {
+    font-size: 25px;
+  }
+  .about-aeo-question {
+    font-size: 15.5px;
   }
 }

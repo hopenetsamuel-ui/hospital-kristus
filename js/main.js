@@ -217,8 +217,8 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       setTimeout(() => {
-        if (form.id.includes('appointment') || form.getAttribute('action')?.includes('appointment') || window.location.pathname.includes('appointment')) {
-          showToast('Thank you! Your appointment at KRISTUS CLINIC CENTRE LIMITED has been booked. A confirmation SMS/Email has been dispatched.');
+        if (form.id.toLowerCase().includes('appointment') || (form.getAttribute('action') || '').toLowerCase().includes('appointment') || window.location.pathname.toLowerCase().includes('appointment')) {
+          showToast('Thank you! Your appointment request at KRISTUS CLINIC CENTRE LIMITED has been received. Our team will confirm shortly by phone or WhatsApp.');
         } else {
           showToast('Thank you! Your message has been sent to KRISTUS CLINIC CENTRE LIMITED. Our team will contact you shortly.');
         }
@@ -248,11 +248,14 @@ document.addEventListener('DOMContentLoaded', function () {
   const urlParams = new URLSearchParams(window.location.search);
   const selectedService = urlParams.get('service');
   if (selectedService) {
-    const serviceSelect = document.querySelector('select[name="service"], select[name="department"], #General-Checkup, #Practice-Areas');
+    const serviceSelect = document.querySelector('select[name="service"], select[name="department"], #General-Checkup, #Practice-Areas, #Practice-areas');
     if (serviceSelect) {
+      const normalized = selectedService.toLowerCase().replace(/-/g, ' ');
       for (let i = 0; i < serviceSelect.options.length; i++) {
-        if (serviceSelect.options[i].text.toLowerCase().includes(selectedService.toLowerCase()) || 
-            serviceSelect.options[i].value.toLowerCase().includes(selectedService.toLowerCase())) {
+        const optText = serviceSelect.options[i].text.toLowerCase();
+        const optVal = serviceSelect.options[i].value.toLowerCase();
+        if (optText.includes(normalized) || optVal.includes(normalized) ||
+            optText.includes(selectedService.toLowerCase()) || optVal.includes(selectedService.toLowerCase())) {
           serviceSelect.selectedIndex = i;
           break;
         }
