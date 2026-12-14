@@ -278,130 +278,156 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-    // ========================================================
-  // 8. OUR SUCCESS STORIES VIDEO MODAL & SCROLL CONTROLLER
   // ========================================================
-  (function initSuccessStoriesModal() {
-    const storiesData = [
-      {
-        heading: "Advanced Obstetric Care & Safe High-Risk Pregnancy Delivery",
-        category: "Pregnancy & Delivery",
-        type: "video",
-        url: "https://res.cloudinary.com/dgcsdsred/video/upload/v1784665460/Medical_Tourism_in_Nigeria_Export_1_npyqzm.mp4",
-        thumb: "images/6a87c5470a9b9169f06b1857_portfolio-img1.webp"
-      },
-      {
-        heading: "Minimally Invasive Laparoscopic Surgery with Rapid 24-Hour Recovery",
-        category: "Surgical Procedures",
-        type: "youtube",
-        url: "https://www.youtube.com/embed/zZYPa77-bfE?autoplay=1",
-        thumb: "images/6a88141f36b7e7388f92bf07_portfolio-img2.webp"
-      },
-      {
-        heading: "Comprehensive Chronic Disease Management & Diagnostic Health Screening",
-        category: "General Medicine",
-        type: "youtube",
-        url: "https://www.youtube.com/embed/sGNzPCJKM1M?autoplay=1",
-        thumb: "images/6a8814e4d93c7ca7f0f1a57b_portfolio-img7.webp"
-      },
-      {
-        heading: "Advanced IVF Conception & Reproductive Healthcare for Expectant Couples",
-        category: "Fertility & Reproductive Health",
-        type: "video",
-        url: "https://res.cloudinary.com/dgcsdsred/video/upload/v1784665539/Medical_Tourism_in_Nigeria_Export_2_ihj9na.mp4",
-        thumb: "images/6a8814b18f0ca44ed7adec3e_portfolio-img5.webp"
+  // 8. QUALITY CARE OUTCOMES INFINITE CAROUSEL WITH ANIMATED TITLES
+  // ========================================================
+  (function initOutcomesInfiniteCarousel() {
+    const carousel = document.getElementById('outcomesCarousel');
+    const viewport = document.getElementById('outcomesViewport');
+    const track = document.getElementById('outcomesTrack');
+    const prevBtn = document.getElementById('outcomesPrevBtn');
+    const nextBtn = document.getElementById('outcomesNextBtn');
+    const dots = document.querySelectorAll('#outcomesDots .outcomes-dot');
+    if (!carousel || !track) return;
+
+    const realSlides = Array.from(track.querySelectorAll('.outcome-slide'));
+    const totalReal = realSlides.length;
+    if (totalReal < 2) return;
+
+    // Clone last and first slide for seamless infinite wrap
+    const firstClone = realSlides[0].cloneNode(true);
+    const lastClone = realSlides[totalReal - 1].cloneNode(true);
+    firstClone.classList.remove('is-active');
+    lastClone.classList.remove('is-active');
+    firstClone.setAttribute('aria-hidden', 'true');
+    lastClone.setAttribute('aria-hidden', 'true');
+    track.insertBefore(lastClone, realSlides[0]);
+    track.appendChild(firstClone);
+
+    const allSlides = Array.from(track.querySelectorAll('.outcome-slide'));
+    let pos = 1; // Starts at first real slide (index 1 in track because of leading clone)
+    let isTransitioning = false;
+    let transitionSafetyTimer = null;
+    let autoTimer = null;
+
+    function syncActiveStates(activePos) {
+      allSlides.forEach((slide, i) => {
+        if (i === activePos) slide.classList.add('is-active');
+        else slide.classList.remove('is-active');
+      });
+      const logicalIdx = ((activePos - 1) % totalReal + totalReal) % totalReal;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('is-active', i === logicalIdx);
+        dot.setAttribute('aria-selected', i === logicalIdx ? 'true' : 'false');
+      });
+    }
+
+    function applyTransform(instant) {
+      if (instant) track.classList.add('is-snapping');
+      else track.classList.remove('is-snapping');
+      track.style.transform = `translate3d(-${pos * 100}%, 0, 0)`;
+      if (instant) {
+        void track.offsetHeight;
+        track.classList.remove('is-snapping');
       }
-    ];
+    }
 
-    const modal = document.getElementById('storiesModal');
-    const playerWrapper = document.getElementById('modalPlayerWrapper');
-    const titleEl = document.getElementById('modalVideoTitle');
-    const catEl = document.getElementById('modalVideoCat');
-    const closeBtn = document.getElementById('modalCloseBtn');
-    const relatedGrid = document.getElementById('modalRelatedGrid');
-    const marqueeTrack = document.getElementById('storiesMarqueeTrack');
-    const marqueeWrapper = document.getElementById('storiesMarqueeWrapper');
+    function finishTransition() {
+      if (transitionSafetyTimer) {
+        clearTimeout(transitionSafetyTimer);
+        transitionSafetyTimer = null;
+      }
+      isTransitioning = false;
+      if (pos === 0) {
+        pos = totalReal;
+        syncActiveStates(pos);
+        track.classList.add('is-snapping');
+        track.style.transform = `translate3d(-${pos * 100}%, 0, 0)`;
+        void track.offsetHeight;
+        track.classList.remove('is-snapping');
+      } else if (pos === totalReal + 1) {
+        pos = 1;
+        syncActiveStates(pos);
+        track.classList.add('is-snapping');
+        track.style.transform = `translate3d(-${pos * 100}%, 0, 0)`;
+        void track.offsetHeight;
+        track.classList.remove('is-snapping');
+      }
+    }
 
-    // Pause scroll on hover & touch
-    if (marqueeTrack && marqueeWrapper) {
-      marqueeWrapper.addEventListener('mouseenter', () => {
-        marqueeTrack.style.animationPlayState = 'paused';
+    function moveTo(nextPos) {
+      if (isTransitioning || nextPos === pos) return;
+      isTransitioning = true;
+      pos = nextPos;
+      applyTransform(false);
+      syncActiveStates(pos);
+      if (transitionSafetyTimer) clearTimeout(transitionSafetyTimer);
+      transitionSafetyTimer = setTimeout(finishTransition, 750);
+    }
+
+    track.addEventListener('transitionend', (e) => {
+      if (e.target !== track || e.propertyName !== 'transform') return;
+      finishTransition();
+    });
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      autoTimer = setInterval(() => {
+        moveTo(pos + 1);
+      }, 5000);
+    }
+
+    function stopAutoPlay() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        moveTo(pos - 1);
+        startAutoPlay();
       });
-      marqueeWrapper.addEventListener('mouseleave', () => {
-        marqueeTrack.style.animationPlayState = 'running';
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        moveTo(pos + 1);
+        startAutoPlay();
       });
-      marqueeWrapper.addEventListener('touchstart', () => {
-        marqueeTrack.style.animationPlayState = 'paused';
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const target = parseInt(dot.getAttribute('data-target'), 10);
+        if (!Number.isNaN(target)) {
+          moveTo(target + 1);
+          startAutoPlay();
+        }
+      });
+    });
+
+    carousel.addEventListener('mouseenter', stopAutoPlay);
+    carousel.addEventListener('mouseleave', startAutoPlay);
+
+    if (viewport) {
+      let touchStartX = 0;
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAutoPlay();
       }, { passive: true });
-      marqueeWrapper.addEventListener('touchend', () => {
-        setTimeout(() => {
-          marqueeTrack.style.animationPlayState = 'running';
-        }, 2000);
+      viewport.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (diff < -40) moveTo(pos + 1);
+        else if (diff > 40) moveTo(pos - 1);
+        startAutoPlay();
       }, { passive: true });
     }
 
-    if (!modal || !playerWrapper) return;
-
-    function openStory(idx) {
-      const story = storiesData[idx];
-      if (!story) return;
-
-      // Pause continuous marquee while modal is open
-      if (marqueeTrack) marqueeTrack.style.animationPlayState = 'paused';
-
-      if (story.type === 'youtube') {
-        playerWrapper.innerHTML = '<iframe src="' + story.url + '" class="video-player" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>';
-      } else {
-        playerWrapper.innerHTML = '<video controls autoplay playsinline class="video-player" poster="' + story.thumb + '"><source src="' + story.url + '" type="video/mp4">Your browser does not support video.</video>';
-      }
-
-      if (titleEl) titleEl.textContent = story.heading;
-      if (catEl) catEl.textContent = story.category;
-
-      if (relatedGrid) {
-        relatedGrid.innerHTML = '';
-        storiesData.forEach((item, i) => {
-          if (i === idx) return;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'modal-related-item';
-          btn.innerHTML = '<img src="' + item.thumb + '" alt="" class="modal-related-thumb"><div class="modal-related-name">' + item.heading + '</div>';
-          btn.addEventListener('click', () => openStory(i));
-          relatedGrid.appendChild(btn);
-        });
-      }
-
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeStory() {
-      modal.classList.remove('active');
-      playerWrapper.innerHTML = '';
-      document.body.style.overflow = '';
-      if (marqueeTrack) marqueeTrack.style.animationPlayState = 'running';
-    }
-
-    // Attach click listener to cards, thumbnail overlays, and view-more triggers
-    document.querySelectorAll('.video-card[data-index], .thumbnail-overlay[data-index], .view-more-trigger[data-index]').forEach(el => {
-      el.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const idx = parseInt(this.getAttribute('data-index'), 10);
-        openStory(idx);
-      });
-    });
-
-    if (closeBtn) closeBtn.addEventListener('click', closeStory);
-    modal.addEventListener('click', function(e) {
-      if (e.target === modal) closeStory();
-    });
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeStory();
-      }
-    });
+    applyTransform(true);
+    syncActiveStates(pos);
+    startAutoPlay();
   })();
 
   // ========================================================
@@ -898,6 +924,62 @@ document.addEventListener('DOMContentLoaded', function () {
         else if (popupModal && popupModal.classList.contains('active')) closePopup();
       }
     });
+  })();
+
+  // ========================================================
+  // 12. ANIMATED METRIC COUNTERS (24/7 & 9+ DEPARTMENTS)
+  // ========================================================
+  (function initMetricCounters() {
+    const counters = document.querySelectorAll('.hk-anim-counter');
+    if (!counters.length) return;
+
+    function animateCounter(el) {
+      if (el.dataset.animated === 'true') return;
+      el.dataset.animated = 'true';
+
+      const type = el.getAttribute('data-counter-type') || 'target';
+      const duration = type === '247' ? 1150 : 950;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const rawProgress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - rawProgress, 3);
+
+        if (type === '247') {
+          const hrs = Math.round(24 * eased);
+          const days = Math.max(1, Math.round(7 * eased));
+          el.textContent = rawProgress >= 1 ? '24/7' : `${hrs}/${days}`;
+        } else {
+          const target = parseInt(el.getAttribute('data-target') || '9', 10);
+          const suffix = el.getAttribute('data-suffix') || '';
+          const val = Math.round(target * eased);
+          el.textContent = `${val}${suffix}`;
+        }
+
+        if (rawProgress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          el.classList.add('is-counted');
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      counters.forEach((el) => observer.observe(el));
+    } else {
+      counters.forEach((el) => animateCounter(el));
+    }
   })();
 
 });
